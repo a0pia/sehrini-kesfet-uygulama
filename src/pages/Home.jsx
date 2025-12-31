@@ -25,9 +25,12 @@ const Home = () => {
                         detectedName = cityMap[detectedName];
                     }
                     setUserCity(detectedName);
+                } else {
+                    setUserCity("Erzurum");
                 }
             } catch (err) {
                 console.error("Location fetch error:", err);
+                setUserCity("Erzurum");
             }
         };
 

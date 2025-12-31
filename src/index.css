@@ -275,3 +275,169 @@ select:focus {
     padding: 10px 20px;
   }
 }
+
+/* --- Filter Bar Responsiveness --- */
+.filter-card {
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filter-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filter-dropdowns {
+  display: flex;
+  gap: 15px;
+}
+
+.filter-select {
+  min-width: 150px;
+  color: black;
+  /* Ensure text is visible if background is light, though global input styles set color: white. Overriding here based on previous inline style context or keeping as is if global style prevails. Previous inline was color:black for options but select itself used global. Let's stick to global input styles for the select box itself to match theme, and ensure options are readable. */
+}
+
+/* Option elements specific styling if needed, mainly for visibility on some browsers */
+.filter-select option {
+  color: black;
+}
+
+
+@media (max-width: 768px) {
+  .filter-bottom-row {
+    flex-direction: column;
+    align-items: stretch;
+    /* Make children full width */
+  }
+
+  .filter-dropdowns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+    /* Allow shrinking if needed */
+  }
+
+  /* Make the categories scrollable container full width too */
+  .no-scrollbar {
+    width: 100%;
+  }
+}
+
+/* --- Navbar Responsiveness --- */
+.navbar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 15px 30px;
+  background: rgba(2, 6, 23, 0.8);
+  /* Slightly more transparent for glass effect */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.navbar-logo {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+.navbar-right {
+  position: relative;
+}
+
+.city-dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.city-dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.city-dropdown-menu {
+  position: absolute;
+  top: 120%;
+  right: 0;
+  width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  z-index: 1001;
+}
+
+.city-dropdown-item {
+  padding: 12px 15px;
+  color: #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  transition: background 0.2s;
+}
+
+.city-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 12px 15px;
+  }
+
+  .navbar-logo-text {
+    font-size: 1.2rem;
+  }
+
+  .city-dropdown-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .city-dropdown-menu {
+    width: 250px;
+    /* Slightly smaller on mobile */
+    right: -10px;
+    /* Adjust if it goes off screen */
+  }
+}

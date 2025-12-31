@@ -51,12 +51,7 @@ const VenueList = ({ venues }) => {
     return (
         <div>
             {/* Filter Bar */}
-            <div className="card" style={{
-                marginBottom: '40px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '20px'
-            }}>
+            <div className="card filter-card">
                 {/* Top Row: Search */}
                 <div style={{ width: '100%' }}>
                     <input
@@ -69,7 +64,7 @@ const VenueList = ({ venues }) => {
                 </div>
 
                 {/* Bottom Row: Filters */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
+                <div className="filter-bottom-row">
 
                     {/* Categories */}
                     <div className="no-scrollbar" style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '5px' }}>
@@ -92,12 +87,12 @@ const VenueList = ({ venues }) => {
                     </div>
 
                     {/* Dropdowns */}
-                    <div style={{ display: 'flex', gap: '15px' }}>
+                    <div className="filter-dropdowns">
                         {/* City Selector */}
                         <select
                             value={cityId}
                             onChange={(e) => navigate(`/city/${e.target.value}`)}
-                            style={{ minWidth: '150px' }}
+                            className="filter-select"
                         >
                             {cities.map(city => (
                                 <option key={city.id} value={city.id} style={{ color: 'black' }}>
@@ -109,7 +104,7 @@ const VenueList = ({ venues }) => {
                         <select
                             value={selectedDistrict}
                             onChange={(e) => { setSelectedDistrict(e.target.value); setVisibleCount(12); }}
-                            style={{ minWidth: '150px' }}
+                            className="filter-select"
                         >
                             <option value="all">Tüm Bölgeler</option>
                             {districts.filter(d => d !== 'all').map(d => (
@@ -120,6 +115,7 @@ const VenueList = ({ venues }) => {
                         <select
                             value={sortType}
                             onChange={(e) => setSortType(e.target.value)}
+                            className="filter-select"
                         >
                             <option value="rating" style={{ color: 'black' }}>Puana Göre</option>
                             <option value="reviews" style={{ color: 'black' }}>Yoruma Göre</option>
