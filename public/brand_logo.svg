@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4ade80;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- Main Pin Shape with Gradient -->
+  <path d="M256 32C149.97 32 64 117.97 64 224c0 48.77 18.23 93.97 48.65 128.65L256 480l143.35-127.35C429.77 317.97 448 272.77 448 224 448 117.97 362.03 32 256 32zm0 288c-53.02 0-96-42.98-96-96s42.98-96 96-96 96 42.98 96 96-42.98 96-96 96z" 
+        fill="url(#mainGrad)" filter="url(#glow)" />
+  
+  <!-- Inner Ring/Dot (Optional for extra detail, usually pin hole is empty, but let's make it filled white for contrast or transparent) -->
+  <!-- Actually the path above has a hole (compound path). Let's verify path data. 
+       The path above is a single shape? No, usually M...z M...z is compound. 
+       Let's stick to a solid Pin with a white "Search/Compass" vibe inside. -->
+       
+  <!-- Let's redraw a simpler solid pin and overlay a white compass needle or search icon -->
+  
+</svg>
